@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StyleSync | Your Personal Style Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         HOME PAGE
+    ========================== -->
+
+    <section id="homePage" class="page">
+
+        <nav class="navbar">
+            <div class="logo">StyleSync ✨</div>
+
+            <div class="nav-links">
+                <a href="#homePage">Home</a>
+                <a href="#aboutSection">About</a>
+            </div>
+        </nav>
+
+
+        <div class="hero">
+
+            <div class="hero-content">
+
+                <p class="small-heading">YOUR PERSONAL STYLE ASSISTANT</p>
+
+                <h1>
+                    Dress Better.<br>
+                    Feel <span>Confident.</span>
+                </h1>
+
+                <p class="hero-text">
+                    Not sure what to wear?
+                    StyleSync helps you make the right outfit choice
+                    based on your personal features, occasion, comfort
+                    and the weather.
+                </p>
+
+                <button class="primary-btn" onclick="startStyleQuiz()">
+                    ✨ Get My Personalized Look →
+                </button>
+
+            </div>
+
+            <div class="hero-card">
+
+                <div class="style-icon">👗</div>
+
+                <h3>Your Style</h3>
+
+                <p>
+                    Personalized outfit recommendations
+                    made just for you.
+                </p>
+
+                <div class="mini-tags">
+                    <span>Skin Tone</span>
+                    <span>Body Type</span>
+                    <span>Occasion</span>
+                    <span>Weather</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ABOUT -->
+
+        <section id="aboutSection" class="about-section">
+
+            <p class="small-heading">HOW STYLESYNC WORKS</p>
+
+            <h2>
+                Your outfit.<br>
+                <span>Your rules.</span>
+            </h2>
+
+            <p>
+                StyleSync understands that the right outfit depends
+                on more than just fashion trends.
+            </p>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div>👤</div>
+                    <h3>Know You</h3>
+                    <p>
+                        We understand your personal features
+                        and preferences.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div>🌦️</div>
+                    <h3>Know the Situation</h3>
+                    <p>
+                        Your outfit changes with weather,
+                        occasion and comfort.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div>✨</div>
+                    <h3>Recommend</h3>
+                    <p>
+                        Get an outfit recommendation designed
+                        around you.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            <p>© 2026 StyleSync · Your style. Your story.</p>
+        </footer>
+
+    </section>
+
+
+
+    <!-- =========================
+         STYLE QUIZ
+    ========================== -->
+
+    <section id="quizPage" class="page hidden">
+
+        <div class="quiz-container">
+
+            <div class="quiz-header">
+
+                <button class="back-btn" onclick="goHome()">
+                    ← Back
+                </button>
+
+                <div class="quiz-logo">
+                    StyleSync ✨
+                </div>
+
+            </div>
+
+
+            <!-- PROGRESS -->
+
+            <div class="progress-area">
+
+                <div class="progress-text">
+                    <span id="progressText">Question 1 of 8</span>
+                    <span id="progressPercent">13%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="progressFill"></div>
+                </div>
+
+            </div>
+
+
+            <!-- QUESTION AREA -->
+
+            <div id="questionArea">
+
+                <p class="question-number" id="questionNumber">
+                    QUESTION 1
+                </p>
+
+                <h1 id="questionTitle">
+                    Let's get to know you
+                </h1>
+
+                <p id="questionSubtitle">
+                    Choose the option that describes you best.
+                </p>
+
+                <div id="optionsContainer" class="options-container">
+                    <!-- JavaScript will add options here -->
+                </div>
+
+                <button
+                    id="nextButton"
+                    class="primary-btn next-btn"
+                    onclick="nextQuestion()"
+                    disabled>
+                    Continue →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         RESULTS PAGE
+    ========================== -->
+
+    <section id="resultsPage" class="page hidden">
+
+        <div class="results-container">
+
+            <button class="back-btn" onclick="restartQuiz()">
+                ← Take Quiz Again
+            </button>
+
+            <div class="result-header">
+
+                <p class="small-heading">
+                    YOUR STYLESYNC RESULT
+                </p>
+
+                <h1>
+                    Your Personalized<br>
+                    <span>Style Recommendation</span>
+                </h1>
+
+                <p id="resultIntro">
+                    Here's an outfit selected especially for you.
+                </p>
+
+            </div>
+
+
+            <!-- RESULT CARD -->
+
+            <div class="result-card">
+
+                <div class="result-icon" id="resultIcon">
+                    ✨
+                </div>
+
+                <div class="result-content">
+
+                    <p class="result-label">
+                        YOUR STYLE PROFILE
+                    </p>
+
+                    <h2 id="resultTitle">
+                        Your Personalized Look
+                    </h2>
+
+                    <p id="resultDescription">
+                        Your recommendation will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+<div class="profile-summary">
+
+    <div class="profile-item">
+        <span>Gender</span>
+        <strong id="profileGender">—</strong>
+    </div>
+
+    <div class="profile-item">
+        <span>Occasion</span>
+        <strong id="profileOccasion">—</strong>
+    </div>
+
+    <div class="profile-item">
+        <span>Weather</span>
+        <strong id="profileWeather">—</strong>
+    </div>
+
+    <div class="profile-item">
+        <span>Priority</span>
+        <strong id="profilePriority">—</strong>
+    </div>
+
+</div>
+
+            <!-- OUTFIT -->
+<!-- COLOR PALETTE -->
+
+<div class="color-section">
+
+    <p class="small-heading">
+        YOUR RECOMMENDED COLORS
+    </p>
+
+    <h2>Colors that complement you</h2>
+
+    <div id="colorPalette" class="color-palette">
+        <!-- JavaScript will create colors -->
+    </div>
+
+    <p id="colorDescription" class="color-description">
+        Your recommended palette will appear here.
+    </p>
+
+</div>
+            <div class="outfit-section">
+
+                <p class="small-heading">
+                    YOUR RECOMMENDED OUTFIT
+                </p>
+
+                <h2 id="outfitTitle">
+                    Your Perfect Outfit
+                </h2>
+
+                <div class="outfit-grid">
+
+    <div class="outfit-item">
+
+        <div class="outfit-visual top-visual">
+            👕
+        </div>
+
+        <div class="outfit-info">
+
+            <span>01 · TOP</span>
+
+            <h3 id="topRecommendation">
+                Recommended Top
+            </h3>
+
+            <p>
+                Selected for your style profile
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="outfit-item">
+
+        <div class="outfit-visual bottom-visual">
+            👖
+        </div>
+
+        <div class="outfit-info">
+
+            <span>02 · BOTTOM</span>
+
+            <h3 id="bottomRecommendation">
+                Recommended Bottom
+            </h3>
+
+            <p>
+                Selected for your proportions
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="outfit-item">
+
+        <div class="outfit-visual shoe-visual">
+            👟
+        </div>
+
+        <div class="outfit-info">
+
+            <span>03 · FOOTWEAR</span>
+
+            <h3 id="shoeRecommendation">
+                Recommended Footwear
+            </h3>
+
+            <p>
+                Matched to your preference
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="outfit-item">
+
+        <div class="outfit-visual accessory-visual">
+            👜
+        </div>
+
+        <div class="outfit-info">
+
+            <span>04 · ACCESSORY</span>
+
+            <h3 id="accessoryRecommendation">
+                Recommended Accessory
+            </h3>
+
+            <p>
+                The finishing touch
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+            <!-- =================================
+     OUTFIT OPTIONS
+================================= -->
+
+<div class="looks-section">
+
+    <p class="small-heading">
+        MORE OPTIONS
+    </p>
+
+    <h2>Choose your vibe</h2>
+
+    <div class="looks-grid">
+
+    <!-- LOOK 1 -->
+
+    <div class="look-card featured-look">
+
+        <div class="look-number">
+            LOOK 01 · BEST MATCH
+        </div>
+
+        <div class="look-icon">
+            ✨
+        </div>
+
+        <h3 id="lookOneTitle">
+            Best Match
+        </h3>
+
+        <div class="look-outfit">
+
+            <p>
+                <span>TOP</span>
+                <strong id="lookOneTop">—</strong>
+            </p>
+
+            <p>
+                <span>BOTTOM</span>
+                <strong id="lookOneBottom">—</strong>
+            </p>
+
+            <p>
+                <span>SHOES</span>
+                <strong id="lookOneShoes">—</strong>
+            </p>
+
+        </div>
+
+        <p id="lookOneDescription">
+            Your strongest personalized combination.
+        </p>
+
+        <button
+            class="look-button"
+            onclick="selectLook(1)">
+            Choose This Look
+        </button>
+
+    </div>
+
+
+    <!-- LOOK 2 -->
+
+    <div class="look-card">
+
+        <div class="look-number">
+            LOOK 02 · ALTERNATIVE
+        </div>
+
+        <div class="look-icon">
+            🌿
+        </div>
+
+        <h3 id="lookTwoTitle">
+            Alternative
+        </h3>
+
+        <div class="look-outfit">
+
+            <p>
+                <span>TOP</span>
+                <strong id="lookTwoTop">—</strong>
+            </p>
+
+            <p>
+                <span>BOTTOM</span>
+                <strong id="lookTwoBottom">—</strong>
+            </p>
+
+            <p>
+                <span>SHOES</span>
+                <strong id="lookTwoShoes">—</strong>
+            </p>
+
+        </div>
+
+        <p id="lookTwoDescription">
+            A different styling direction.
+        </p>
+
+        <button
+            class="look-button"
+            onclick="selectLook(2)">
+            Choose This Look
+        </button>
+
+    </div>
+
+
+    <!-- LOOK 3 -->
+
+    <div class="look-card">
+
+        <div class="look-number">
+            LOOK 03 · RELAXED
+        </div>
+
+        <div class="look-icon">
+            ☁️
+        </div>
+
+        <h3 id="lookThreeTitle">
+            Relaxed
+        </h3>
+
+        <div class="look-outfit">
+
+            <p>
+                <span>TOP</span>
+                <strong id="lookThreeTop">—</strong>
+            </p>
+
+            <p>
+                <span>BOTTOM</span>
+                <strong id="lookThreeBottom">—</strong>
+            </p>
+
+            <p>
+                <span>SHOES</span>
+                <strong id="lookThreeShoes">—</strong>
+            </p>
+
+        </div>
+
+        <p id="lookThreeDescription">
+            A comfortable alternative.
+        </p>
+
+        <button
+            class="look-button"
+            onclick="selectLook(3)">
+            Choose This Look
+        </button>
+
+    </div>
+
+</div>
+
+            <!-- WHY THIS WORKS -->
+
+            <div class="why-section">
+
+                <p class="small-heading">
+                    WHY THIS LOOK WORKS
+                </p>
+
+                <div id="recommendationReasons"
+                     class="reasons-grid">
+                    <!-- JavaScript will add reasons -->
+                </div>
+
+            </div>
+
+
+            <button
+                class="primary-btn"
+                onclick="restartQuiz()">
+                ✨ Create Another Look
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
